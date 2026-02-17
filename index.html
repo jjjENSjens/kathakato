@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da Danmarks intellektuelle vendte sig mod Rom — Katolske konversioner 1890–1960</title>
+<meta name="description" content="En journalistisk og videnskabeligt funderet artikel om den bemærkelsesværdige bølge af danske intellektuelle, der konverterede til katolicisme fra 1890'erne til 1960'erne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   CSS VARIABLES & RESET
+   ═══════════════════════════════════════════ */
+:root {
+  --navy: #1a1a2e;
+  --navy-light: #2a2a42;
+  --wine: #4a1942;
+  --gold: #c9a84c;
+  --gold-muted: #b8973a;
+  --gold-light: #e8d5a0;
+  --cream: #f8f4ed;
+  --paper: #fefcf8;
+  --warm-white: #fffdf8;
+  --light-gray: #e8e4dd;
+  --mid-gray: #9a9590;
+  --dark-gray: #3d3a36;
+  --charcoal: #2a2725;
+  --accent-red: #8b3a3a;
+  --soft-blue: #4a6670;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --content-width: 720px;
+  --wide-width: 960px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--serif);
+  color: var(--charcoal);
+  background: var(--paper);
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--navy);
+}
+
+/* ═══════════════════════════════════════════
+   HERO / COVER
+   ═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--navy);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent, transparent 7px, rgba(255,255,255,0.015) 7px, rgba(255,255,255,0.015) 8px),
+    radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(74,25,66,0.15) 0%, transparent 50%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 8rem 2rem 6rem;
+}
+
+.hero-category {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.3s forwards;
+}
+
+.hero-category::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--cream);
+  max-width: 680px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-subtitle {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(184,176,160,0.9);
+  max-width: 520px;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.7s forwards;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-number {
+  font-family: var(--sans);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(138,132,120,0.8);
+  margin-top: 0.3rem;
+  line-height: 1.3;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(138,132,120,0.5);
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.2s forwards;
+}
+
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--gold-muted), transparent);
+  margin: 0.5rem auto 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(254,252,248,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--light-gray);
+  transition: box-shadow 0.3s ease;
+}
+
+.nav.scrolled {
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+
+.nav-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 0.7rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-title {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark-gray);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  color: var(--mid-gray);
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--gold-muted);
+}
+
+/* ═══════════════════════════════════════════
+   ARTICLE BODY
+   ═══════════════════════════════════════════ */
+.article {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.article p {
+  margin-bottom: 1.2rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--charcoal);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.article p.lede {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: var(--dark-gray);
+  font-weight: 500;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+/* Section headings */
+.section-head {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-top: 3.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.25;
+}
+
+.section-head::after {
+  content: '';
+  display: block;
+  width: 35px;
+  height: 2.5px;
+  background: var(--gold);
+  margin-top: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.sub-head {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--soft-blue);
+  margin-top: 2.5rem;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+/* Links */
+.article a {
+  color: var(--soft-blue);
+  text-decoration: underline;
+  text-decoration-color: rgba(74,102,112,0.3);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+
+.article a:hover {
+  text-decoration-color: var(--soft-blue);
+}
+
+/* Bold and italic */
+.article strong { font-weight: 600; }
+.article em { font-style: italic; }
+
+/* ═══════════════════════════════════════════
+   PULL QUOTES
+   ═══════════════════════════════════════════ */
+.pull-quote {
+  margin: 2.5rem -2rem;
+  padding: 2rem 2.5rem;
+  border-top: 2px solid var(--gold);
+  border-bottom: 1px solid var(--light-gray);
+  position: relative;
+}
+
+.pull-quote::before {
+  content: '\201c';
+  font-family: var(--serif);
+  font-size: 4rem;
+  color: var(--gold-light);
+  position: absolute;
+  top: 0.8rem;
+  left: 2.5rem;
+  line-height: 1;
+}
+
+.pull-quote blockquote {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--wine);
+  padding-top: 1rem;
+  margin: 0;
+}
+
+.pull-quote cite {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-style: normal;
+  color: var(--mid-gray);
+  margin-top: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+/* ═══════════════════════════════════════════
+   SIDEBARS / FACT BOXES
+   ═══════════════════════════════════════════ */
+.sidebar {
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+  padding: 1.5rem 1.8rem;
+  margin: 2rem -1rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.sidebar-title {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.01em;
+}
+
+.sidebar p {
+  font-size: 0.88rem !important;
+  line-height: 1.65 !important;
+  margin-bottom: 0.7rem !important;
+  text-align: left !important;
+}
+
+.sidebar p:last-child { margin-bottom: 0 !important; }
+
+/* Stat row */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--light-gray);
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.stat-item {
+  text-align: left;
+}
+
+.stat-number {
+  font-family: var(--sans);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-top: 0.25rem;
+  line-height: 1.3;
+}
+
+/* ═══════════════════════════════════════════
+   PERSON PROFILES
+   ═══════════════════════════════════════════ */
+.person {
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--light-gray);
+}
+
+.person-name {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.15rem;
+}
+
+.person-years {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.person p {
+  font-size: 0.92rem !important;
+  line-height: 1.7 !important;
+  text-align: left !important;
+}
+
+/* ═══════════════════════════════════════════
+   TIMELINE
+   ═══════════════════════════════════════════ */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  margin: 2rem 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--light-gray);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.2rem;
+  padding-left: 0.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  border-radius: 50%;
+  transform: translateX(-0.5px);
+}
+
+.timeline-year {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-muted);
+  margin-bottom: 0.15rem;
+}
+
+.timeline-text {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--charcoal);
+}
+
+/* ═══════════════════════════════════════════
+   BIBLIOGRAPHY SECTION
+   ═══════════════════════════════════════════ */
+.bib-section {
+  background: var(--cream);
+  border-top: 4px solid var(--navy);
+  margin-top: 4rem;
+}
+
+.bib-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 3rem 2rem 4rem;
+}
+
+.bib-section .section-head {
+  margin-top: 0;
+}
+
+.bib-category {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--gold-light);
+}
+
+.bib-category span {
+  font-weight: 400;
+  color: var(--mid-gray);
+  font-size: 0.78rem;
+}
+
+.bib-entry {
+  margin-bottom: 1.3rem;
+  padding-left: 0;
+}
+
+.bib-entry p {
+  font-size: 0.85rem !important;
+  line-height: 1.6 !important;
+  text-align: left !important;
+  margin-bottom: 0.2rem !important;
+  color: var(--dark-gray) !important;
+}
+
+.bib-entry .bib-ref {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--dark-gray);
+  margin-bottom: 0.15rem;
+}
+
+.bib-entry .bib-note {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--mid-gray);
+  margin-top: 0.2rem;
+}
+
+.bib-lang {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--light-gray);
+  color: var(--dark-gray);
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTNOTES
+   ═══════════════════════════════════════════ */
+.fn {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--gold-muted);
+  vertical-align: super;
+  line-height: 0;
+  cursor: help;
+  margin-left: 1px;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--gold-light);
+  transition: color 0.2s;
+}
+
+.fn:hover {
+  color: var(--accent-red);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  background: var(--navy);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.footer p {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  color: rgba(138,132,120,0.6);
+  line-height: 1.6;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.footer a {
+  color: var(--gold-muted);
+  text-decoration: none;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+   ═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  html { font-size: 16px; }
+  .hero-content { padding: 6rem 1.5rem 4rem; }
+  .hero-stats { gap: 2rem; }
+  .article { padding: 3rem 1.5rem; }
+  .pull-quote { margin: 2rem -0.5rem; padding: 1.5rem 1.5rem; }
+  .sidebar { margin: 1.5rem -0.5rem; }
+  .nav-links { display: none; }
+  .bib-inner { padding: 2rem 1.5rem 3rem; }
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 2rem; }
+  .hero-stats { flex-direction: column; gap: 1.2rem; }
+}
+
+/* Separator */
+.separator {
+  width: 50px;
+  height: 2px;
+  background: var(--gold);
+  margin: 3rem auto;
+}
+
+/* Kicker above section heads */
+.kicker {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     HERO
+     ════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-category">Historie · Religion · Danmark</div>
+    <h1 class="hero-title">Da Danmarks intellektuelle <em>vendte sig mod Rom</em></h1>
+    <p class="hero-subtitle">Katolske konversioner i Danmark fra 1890'erne til 1960'erne — en bevægelse af digtere, malere, akademikere og præster, der stille forlod den lutherske folkekirke.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-number">230</span>
+        <span class="hero-stat-label">konvertitter/år<br>i topperioden</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">25.000</span>
+        <span class="hero-stat-label">katolikker<br>i 1930'erne</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">170</span>
+        <span class="hero-stat-label">konvertitter/år<br>i 1950'erne</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">393</span>
+        <span class="hero-stat-label">biograferede<br>danske katolikker</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Rul ned<br></div>
+</header>
+
+<!-- ════════════════════════════════════════════════
+     NAVIGATION
+     ════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <span class="nav-title">Danske katolske konversioner</span>
+    <ul class="nav-links">
+      <li><a href="#artikel">Artikel</a></li>
+      <li><a href="#tidslinje">Tidslinje</a></li>
+      <li><a href="#konvertitter">Konvertitter</a></li>
+      <li><a href="#bibliografi">Bibliografi</a></li>
+      <li><a href="#arkiver">Arkiver</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════
+     ARTICLE
+     ════════════════════════════════════════════════ -->
+<main class="article" id="artikel">
+
+  <p class="lede reveal">I et af de mest homogent lutherske lande i Europa begyndte noget besynderligt at ske i slutningen af det 19. århundrede. Danske digtere, malere, akademikere og præster — mænd og kvinder midt i den kulturelle elite — begyndte stille at forlade den danske folkekirke og træde ind i den romersk-katolske kirke. Hvad der startede som en tynd strøm i 1890'erne, voksede til en bevægelse, der ved sit højdepunkt bragte over 230 nye konvertitter om året.</p>
+
+  <p class="reveal">Den katolske kirke havde været forbudt i Danmark siden Reformationen i 1536. Først med grundloven af 1849 blev religionsfrihed genindført, og omkring det tidspunkt talte man blot ca. 1.000 katolikker i hele landet — alle udlændinge. Hvad der fulgte i det næste århundrede, var en af de mest bemærkelsesværdige konversionsbevægelser i skandinavisk historie.<a class="fn" href="#fn1" title="Werner 2005, s. 12–14">1</a></p>
+
+  <p class="reveal">Det afgørende videnskabelige studie af fænomenet er Yvonne Maria Werners <em>Nordisk katolicism</em> fra Lunds Universitet (2005), der dokumenterer, at konvertitter spillede en dominerende rolle inden for skandinavisk katolicisme og gav menighederne en decideret dansk karakter frem for en immigrantpræget.<a class="fn" href="#fn2" title="Werner 2005, s. 454">2</a> I begyndelsen af 1930'erne var det katolske befolkningstal vokset til ca. 25.000, hvoraf størstedelen var konvertitter eller deres efterkommere.</p>
+
+  <div class="stat-row reveal">
+    <div class="stat-item"><span class="stat-number">1536</span><span class="stat-label">Katolicisme forbydes</span></div>
+    <div class="stat-item"><span class="stat-number">1849</span><span class="stat-label">Religionsfrihed genindføres</span></div>
+    <div class="stat-item"><span class="stat-number">~1.000</span><span class="stat-label">Katolikker i 1850</span></div>
+    <div class="stat-item"><span class="stat-number">1953</span><span class="stat-label">Københavns Stift oprettes</span></div>
+  </div>
+
+  <!-- ──── De første konvertitter ──── -->
+  <h2 class="section-head reveal" id="konvertitter"><span class="kicker">Pionererne</span>De første konvertitter</h2>
+
+  <p class="reveal">Den første store bølge kulminerede omkring århundredskiftet. Maleren <strong>Mogens Ballin</strong>, fra en velhavende københavnsk jødisk familie, konverterede i Fiesole i Italien i 1893 efter fordybelse i den franske Nabi-kunstbevægelse. Hans venskab med digteren <strong>Johannes Jørgensen</strong> blev afgørende: Jørgensen, dengang en førende figur i Georg Brandes' rationalistiske litterære kreds, brød med den litterære radikalisme, omfavnede symbolismen og blev optaget i den katolske kirke den 16. februar 1896.<a class="fn" href="#fn3" title="Johnsson, Scandinavian Studies 93:1, 2021">3</a></p>
+
+  <p class="reveal">Jørgensen blev den mest berømte danske katolske konvertit nogensinde. Hans biografi om den hellige Frans af Assisi (1907) opnåede verdensberømmelse og havde direkte indflydelse på Dorothy Days Catholic Worker-bevægelse i USA. Han blev nomineret til Nobelprisen i litteratur hele fem gange. Da han vendte hjem til Danmark fra Assisi i 1952, var han en levende legende — og han døde i København i 1956, midt i det årti, hvor konversionsbevægelsen stadig var levende.<a class="fn" href="#fn4" title="Nybo Rasmussen, Johannes Jørgensens konversion, 2007">4</a></p>
+
+  <div class="pull-quote reveal">
+    <blockquote>For mange konvertitter var den hierarkiske og autoritative struktur i den præ-konciliære katolicisme samt den katolske kirkes antimodernistiske holdning tiltrækkende elementer.</blockquote>
+    <cite>— Yvonne Maria Werner, <em>Nordisk katolicism</em> (2005)</cite>
+  </div>
+
+  <!-- ──── Krig og litteratur ──── -->
+  <h2 class="section-head reveal"><span class="kicker">Motivationer</span>Krig, litteratur og søgen efter vished</h2>
+
+  <p class="reveal">Motivationerne bag danske konversioner var sammensatte. <strong>Tiltrækningen ved dogmatisk vished</strong> var altafgørende. Werners forskning, der bygger på en undersøgelse fra 1920 af danske konvertitter offentliggjort i <em>Nordisk Ugeblad</em>, viste at konvertitterne igen og igen fremhævede katolicismens faste dogmatiske system, hierarkiske orden og klart formulerede moralteologi. I et dansk protestantisk landskab spaltet mellem grundtvigianere, Indre Mission-vakte og teologiske liberale var den katolske kirkes krav om samlet sandhed magnetisk.<a class="fn" href="#fn5" title="Werner 2010, s. 65–85">5</a></p>
+
+  <p class="reveal"><strong>Anden Verdenskrig virkede som en kraftfuld katalysator.</strong> Under den tyske besættelse (1940–1945) blev litterære værker af katolske forfattere oversat og læst bredt af en dansk offentlighed, der søgte mening. Navne som Graham Greene, Georges Bernanos, François Mauriac, G.K. Chesterton, Sigrid Undset og Evelyn Waugh fandt vej til danske bogreoler og sjæle.</p>
+
+  <div class="sidebar reveal">
+    <div class="sidebar-title">Heretica-bevægelsen (1948–1953)</div>
+    <p>Det litterære tidsskrift <em>Heretica</em> blev epicenteret for Danmarks eksistentielle og religiøse vending efter krigen. Selvom dets ledende skikkelser — Martin A. Hansen, Ole Wivel, Ole Sarvig, Thorkild Bjørnvig — ikke selv var katolske konvertitter, skabte deres afvisning af rationalisme og omfavnelse af kristendom et intellektuelt klima, der var yderst modtageligt for katolicisme. Tidsskriftet var inspireret af T.S. Eliots <em>The Criterion</em> og søgte at trække på den kristne, europæiske, latinske tradition.</p>
+  </div>
+
+  <p class="reveal"><strong>Grundtvigianismen fungerede som en uventet bro.</strong> Flere fremtrædende konvertitter, herunder tidligere grundtvigianske præster, argumenterede for at Grundtvigs teologi — med dens vægt på sakramenterne og det levende kirkefællesskab — logisk pegede mod Rom.<a class="fn" href="#fn6" title="Werner 2003, i Grundtvig — nyckeln till det danska?">6</a> Den katolske præst <strong>Peter Schindler</strong> (1892–1967), selv konvertit, arbejdede bevidst på at integrere grundtvigiansk arv og dansk salmetradition i katolsk gudstjeneste.</p>
+
+  <!-- ──── Oxford-bevægelsen ──── -->
+  <h2 class="section-head reveal"><span class="kicker">En afklaring</span>Oxfordbevægelsen: to bevægelser, ingen af dem katolske</h2>
+
+  <p class="reveal">Danske kilder er utvetydige: To helt forskellige bevægelser deler "Oxford"-navnet, og <strong>ingen af dem spillede en direkte rolle i katolske konversioner</strong>.</p>
+
+  <p class="reveal">Den <strong>19. århundredes Oxford Movement</strong> (traktarianismen), ledet af Newman, Pusey og Keble inden for den anglikanske kirke, lagde vægt på at vende tilbage til katolske traditioner. Men Danmark manglede den anglikanske kontekst, bevægelsen krævede. Som Jørgen Nybo Rasmussen har bemærket: Newman var ikke meget kendt i Danmark, ikke engang blandt katolikker.</p>
+
+  <p class="reveal"><strong>Oxfordgruppebevægelsen</strong> (Oxford Group), grundlagt af Frank Buchman i 1921, ankom til Danmark omkring 1933. I 1935 ledede Buchman en stor kampagne i Odd Fellow Palæet i København. Bevægelsen — berømt skildret i tv-serien <em>Matador</em> — henvendte sig til overklassen. I 1938 blev den omdøbt til <strong>Moralsk Oprustning</strong>. Bevægelsen var tydeligt protestantisk og tværkirkelig. Intet tyder på, at den førte til katolske konversioner i Danmark.</p>
+
+  <!-- ──── Katolsk liv ──── -->
+  <h2 class="section-head reveal"><span class="kicker">Infrastruktur</span>Katolsk liv i København og Kalundborg</h2>
+
+  <p class="reveal">Københavns katolske infrastruktur var overraskende rig. Hovedkirken var <strong>Sankt Ansgars Kirke</strong> på Bredgade, opført i 1842 og formelt domkirke fra 1953. <strong>Jesuitterne</strong>, der ankom i 1872 efter Bismarcks Kulturkampf, grundlagde <strong>Niels Steensens Gymnasium</strong> i 1950 — den eneste jesuitskole i Skandinavien. Den centrale intellektuelle organisation var <strong>Academicum Catholicum</strong>, grundlagt 1896, der arrangerede foredrag, studiekredse og retreater.<a class="fn" href="#fn7" title="Rude (red.), Efter moden overvejelse, 2003">7</a></p>
+
+  <div class="sidebar reveal">
+    <div class="sidebar-title">Academicum Catholicum — grundlagt 1896</div>
+    <p>Grundlagt den 27. maj 1896 af en gruppe katolske akademikere, herunder Johannes Jørgensen. Fungerede som forum for mødet mellem katolsk tro, kultur og videnskab. Arrangerede foredrag, studiekredse, retreater og pilgrimsrejser — og er stadig aktiv i dag.</p>
+  </div>
+
+  <p class="reveal">I <strong>Kalundborg</strong> blev <strong>Skt. Mariæ Kirke</strong> indviet i 1937. Et beskedent fællesskab med ca. 138 medlemmer, men del af det bredere vestsjællandske katolske netværk. En charmerende detalje: Kirken huser en udskåret egestatue af Jomfru Maria med inskriptionen "Vor Frue af Refsnæs", der var et lille pilgrimsmål.</p>
+
+  <!-- ──── Konvertitter ──── -->
+  <h2 class="section-head reveal"><span class="kicker">Portrætter</span>Konvertitter der formede dansk katolsk kultur</h2>
+
+  <div class="person reveal">
+    <div class="person-name">Johannes Jørgensen</div>
+    <div class="person-years">1866–1956 · Digter, helgenbiograf</div>
+    <p>Fem gange nomineret til Nobelprisen. Hans biografi om Frans af Assisi (1907) opnåede verdensberømmelse. Vendte hjem fra Assisi til København i 1952. Hans selvbiografi <em>Mit Livs Legende</em> (7 bind, 1916–28; kritisk udgave ved DSL, 2019) er hovedkilden til hans konversionsoplevelse.</p>
+  </div>
+
+  <div class="person reveal">
+    <div class="person-name">Biskop Theodor Suhr, O.S.B.</div>
+    <div class="person-years">1896–1997 · Danskfødt konvertit, benediktiner</div>
+    <p>Den første indfødte danske katolske biskop siden Reformationen. Ledede kirken gennem Anden Verdenskrig og indarbejdede danske lutherske salmer i katolsk gudstjeneste. Blev 101 år gammel. Ingen akademisk biografi er endnu skrevet — en markant lakune i forskningen.</p>
+  </div>
+
+  <div class="person reveal">
+    <div class="person-name">Peter Schindler</div>
+    <div class="person-years">1892–1967 · Konvertitpræst, forfatter</div>
+    <p>Kulturel brobygger mellem dansk og katolsk tradition. Forfatter til erindringerne <em>Vejen til Rom</em> (1949) og <em>Tilbage til Rom</em> (1959). Werner har studeret hans liv i en vigtig artikel om hans dobbelte tilhørsforhold til Rom og København.<a class="fn" href="#fn8" title="Werner, i festskrift for Priesterkollegium am Campo Santo Teutonico">8</a></p>
+  </div>
+
+  <div class="person reveal">
+    <div class="person-name">Dagny Kjærgaard</div>
+    <div class="person-years">1933–2021 · Teolog</div>
+    <p>Konverterede i 1950'erne. Tog doktorgrad i hellig teologi i Rom og var teologisk assistent for kardinal Schönborn under udarbejdelsen af Den Katolske Kirkes Katekismus (1992). Blev indviet som indviet jomfru af kardinal Ratzinger i 1989.</p>
+  </div>
+
+  <div class="person reveal">
+    <div class="person-name">Hans Ludvig Martensen, S.J.</div>
+    <div class="person-years">1927–2012 · Biskop af København</div>
+    <p>Født i Gentofte, trådte ind i jesuiterordenen i 1945, blev biskop af København i 1965, kun 37 år gammel — den yngste katolske biskop i verden. Luther-forsker og økumenisk pioner.</p>
+  </div>
+
+  <!-- ──── Tidslinje ──── -->
+  <h2 class="section-head reveal" id="tidslinje"><span class="kicker">Kronologi</span>Tidslinje: Katolisisme i Danmark</h2>
+
+  <div class="timeline reveal">
+    <div class="timeline-item"><div class="timeline-year">1536</div><div class="timeline-text">Reformationen. Katolicisme forbydes i Danmark.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1849</div><div class="timeline-text">Grundloven genindføres religionsfrihed. Ca. 1.000 katolikker i landet.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1872</div><div class="timeline-text">Jesuitterne ankommer fra Tyskland, på flugt fra Kulturkampf.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1893</div><div class="timeline-text">Mogens Ballin konverterer i Fiesole.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1896</div><div class="timeline-text">Johannes Jørgensen konverterer. Academicum Catholicum grundlægges.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1907</div><div class="timeline-text">Jørgensens <em>Den hellige Frans af Assisi</em> udgives.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1930'erne</div><div class="timeline-text">Ca. 25.000 katolikker. Oxfordgruppen ankommer (1933).</div></div>
+    <div class="timeline-item"><div class="timeline-year">1937</div><div class="timeline-text">Skt. Mariæ Kirke i Kalundborg indvies.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1940–45</div><div class="timeline-text">Besættelsen. Katolsk litteratur oversættes og læses bredt.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1948–53</div><div class="timeline-text">Heretica-bevægelsen præger dansk kulturliv.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1950</div><div class="timeline-text">Niels Steensens Gymnasium grundlægges af jesuitterne.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1953</div><div class="timeline-text">Københavns Stift oprettes. Sankt Ansgar bliver domkirke.</div></div>
+    <div class="timeline-item"><div class="timeline-year">1965</div><div class="timeline-text">Hans Ludvig Martensen udnævnes til biskop, 37 år gammel.</div></div>
+  </div>
+
+  <!-- ──── Konklusion ──── -->
+  <div class="separator"></div>
+
+  <h2 class="section-head reveal"><span class="kicker">Konklusion</span>En lille, strålende, modkulturel verden</h2>
+
+  <p class="reveal">En dansker, der konverterede til katolicisme i 1950'ernes København eller Kalundborg, trådte ind i et lille, men intellektuelt levende modkulturelt fællesskab. Han eller hun ville have været én af ca. 170 konvertitter det år, der sluttede sig til en samlet katolsk befolkning på måske 25.000 i en luthersk nation med næsten fem millioner indbyggere.</p>
+
+  <p class="reveal">Vejen til den katolske kirke kunne gå ad mange stier: gennem krigstidens oversættelser af Greene, Bernanos eller Chesterton; gennem foredrag i Academicum Catholicum; via kontakt med jesuit- eller dominikanerpræster; eller gennem katolske skoler og hospitaler. Oxfordgruppen, selvom den var aktiv blandt Danmarks elite i 1930'erne, var et separat protestantisk fænomen og ikke en vej til Rom — men den åndelige søgen, den repræsenterede, var del af den samme kulturelle atmosfære.</p>
+
+  <!-- ──── Fodnoter ──── -->
+  <div style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--light-gray);">
+    <p style="font-family: var(--sans); font-size: 0.65rem; color: var(--mid-gray); line-height: 1.8; text-align: left;" id="fn1"><strong>1.</strong> Yvonne Maria Werner, <em>Nordisk katolicism: Katolsk mission och konversion i Danmark i ett nordiskt perspektiv</em> (Göteborg: Makadam förlag, 2005), s. 12–14.</p>
+    <p style="font-family: var(--sans); font-size: 0.65rem; color: var(--mid-gray); line-height: 1.8; text-align: left;" id="fn2"><strong>2.</strong> Werner, <em>Nordisk katolicism</em>, s. 454. Jf. Lund University Publications: lup.lub.lu.se.</p>
+    <p style="font-family: var(--sans); font-size: 0.65rem; color: var(--mid-gray); line-height: 1.8; text-align: left;" id="fn3"><strong>3.</strong> Henrik Johnsson, "The Route to Catholicism: Symbolism and Idealism in the Works of Johannes Jørgensen," <em>Scandinavian Studies</em> 93:1 (2021): 23–59.</p>
+    <p style="font-family: var(--sans); font-size: 0.65rem; color: var(--mid-gray); line-height: 1.8; text-align: left;" id="fn4"><strong>4.</strong> Jørgen Nybo Rasmussen, <em>Johannes Jørgensens konversion</em> (2007), 43 s.</p>
+    <p style="font-family: var(--sans); font-size: 0.65rem; color: var(--mid-gray); line-height: 1.8; text-align: left;" id="fn5"><strong>5.</strong> Yvonne Maria Werner, "Catholic Mission and Conversion in Scandinavia," <em>Scandinavian Journal of History</em> 35:1 (2010): 65–85. DOI: 10.1080/03468750903132784.</p>
+    <p style="font-family: var(--sans); font-size: 0.65rem; color: var(--mid-gray); line-height: 1.8; text-align: left;" id="fn6"><strong>6.</strong> Yvonne Maria Werner, "Grundtvig — en kyrkofader för danska katolska konvertiter runt sekelskiftet 1900," i <em>Grundtvig — nyckeln till det danska?</em>, red. Hanne Sanders og Olle Vind (Makadam förlag, 2003), s. 91–125.</p>
+    <p style="font-family: var(--sans); font-size: 0.65rem; color: var(--mid-gray); line-height: 1.8; text-align: left;" id="fn7"><strong>7.</strong> Andreas Rude (red.), <em>Efter moden overvejelse: Sankt Ansgar Kirkes domkirkejubilæum 1953–2003</em> (København, 2003).</p>
+    <p style="font-family: var(--sans); font-size: 0.65rem; color: var(--mid-gray); line-height: 1.8; text-align: left;" id="fn8"><strong>8.</strong> Yvonne Maria Werner, "Ein Priesterleben zwischen Rom und Kopenhagen: Der dänische 'Camposantiner' Peter Schindler," i festskrift for Priesterkollegium am Campo Santo Teutonico, Rom.</p>
+  </div>
+
+</main>
+
+<!-- ════════════════════════════════════════════════
+     BIBLIOGRAPHY SECTION
+     ════════════════════════════════════════════════ -->
+<section class="bib-section" id="bibliografi">
+<div class="bib-inner">
+
+  <h2 class="section-head reveal"><span class="kicker">Forskningsoversigt</span>Videnskabelig bibliografi</h2>
+
+  <p class="reveal" style="font-size: 0.92rem; margin-bottom: 2rem;">Denne bibliografi samler den eksisterende forskning om katolske konversioner i Danmark og Skandinavien — monografier, afhandlinger, tidsskriftartikler, biografiske opslagsværker, konversionsberetninger og arkivressourcer. Den er tænkt som udgangspunkt for videre forskning, herunder et eventuelt speciale i teologi og religionshistorie.</p>
+
+  <!-- Category 1: Core monographs -->
+  <h3 class="bib-category reveal">1. Monografier og afhandlinger <span>— Kerneværker</span></h3>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Yvonne Maria.</strong> <em>Nordisk katolicism: Katolsk mission och konversion i Danmark i ett nordiskt perspektiv.</em> Göteborg/Stockholm: Makadam förlag, 2005. 454 s. ISBN 91-7061-012-6. <span class="bib-lang">Svensk</span></p>
+    <p class="bib-note">Hovedværket. Analyserer katolsk mission og konversion i Skandinavien fra midten af 1800-tallet til Andet Vatikankoncil med Danmark som primær case. Dokumenterer 200–300 danske konversioner årligt omkring 1900. Bygger på konversionsberetninger, surveys, missionsrapporter og samtidige debatter. Fuldtekst tilgængelig via lup.lub.lu.se.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Yvonne Maria.</strong> <em>En kort introduktion till Vägen till Rom: Om nordbors konversion till den katolska kyrkan från 1500-talet och fram till idag.</em> Stockholm: Veritas Förlag, 2021. 193 s. ISBN 978-91-87389-82-5. <span class="bib-lang">Svensk</span></p>
+    <p class="bib-note">Populærvidenskabelig oversigt over nordiske konversioner fra Dronning Christina og Niels Steensen til Johannes Jørgensen, Sigrid Undset og moderne konvertitter. Det mest tilgængelige indgangssted til feltet.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Yvonne Maria.</strong> <em>Katolsk mission och kvinnlig motkultur: Sankt Josefsystrarna i Danmark och Sverige 1856–1936.</em> Stockholm: Veritas förlag, 2002. 358 s. <span class="bib-lang">Svensk</span></p>
+    <p class="bib-note">Sankt Joseph-søstrenes rolle som missionærer i Danmark og Sverige. Bygger på kongregationsarkiver og Propaganda Fide-kilder.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Yvonne Maria.</strong> <em>Katolsk manlighet: Det antimoderna alternativet — katolska missionärer och lekmän i Skandinavien.</em> Göteborg: Makadam förlag, 2014. 348 s. ISBN 978-91-7061-148-3. <span class="bib-lang">Svensk</span></p>
+    <p class="bib-note">Katolske maskulinitetsidealer blandt missionærer og mandlige konvertitter i Skandinavien, 1840–1940. Argumenterer for, at katolsk cølibatær maskulinitet repræsenterede et "antimoderne alternativ".</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Clausen, Helge.</strong> <em>"…The Written Word Is the Most Patient Missionary…": Catholic Literature and Catholic Public Libraries in Denmark from the Reformation to Vatican II, 1536–1962.</em> København, 2006. 345 s. <span class="bib-lang">Engelsk</span></p>
+    <p class="bib-note">Doktorafhandling (Pontifical Academy of Theology, Kraków). Undersøger den intellektuelle infrastruktur — bøger, biblioteker, forlag — der understøttede katolsk liv og konversion i Danmark.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Ulvund, Frode.</strong> <em>Religious Otherness and National Identity in Scandinavia, c. 1790–1960.</em> Berlin: De Gruyter, 2021. 310 s. ISBN 978-3-11-065776-0. <span class="bib-lang">Engelsk</span></p>
+    <p class="bib-note">Komparativ studie af religiøse mindretals rolle i skandinavisk nationsopbygning, herunder jesuitterne. Open Access.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Bjørnvad, Anders.</strong> <em>På vej mod hjemstavnsret: Den katolske Kirke i Danmark under den tyske besættelse 1940–45.</em> 1993. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Standardværket om den katolske kirke i Danmark under besættelsen. Baseret på Katolsk Historisk Arkiv.</p>
+  </div>
+
+  <!-- Category 2: Journal articles -->
+  <h3 class="bib-category reveal">2. Tidsskriftartikler <span>— Peer-reviewed</span></h3>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Yvonne Maria.</strong> "Catholic Mission and Conversion in Scandinavia: Some Reflections on Religion, Modernisation, and Identity Construction." <em>Scandinavian Journal of History</em> 35:1 (2010): 65–85. DOI: 10.1080/03468750903132784. <span class="bib-lang">Engelsk</span></p>
+    <p class="bib-note">Den vigtigste engelsksprogede artikel om emnet. Udførlige fodnoter udgør en næsten komplet bibliografi.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Yvonne Maria.</strong> "Den postreformatoriska katolicismen i Norden: Mission, konversion och alternativa identitetsdiskurser." <em>Svensk Teologisk Kvartalskrift</em> 98:4 (2022): 297–317. DOI: 10.51619/stk.v98i4.24946. <span class="bib-lang">Svensk</span></p>
+    <p class="bib-note">Werners seneste oversigt over feltet, baseret på æresdoktorforelæsning i Lund (maj 2022).</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Johnsson, Henrik.</strong> "The Route to Catholicism: Symbolism and Idealism in the Works of Johannes Jørgensen." <em>Scandinavian Studies</em> 93:1 (2021): 23–59. DOI: 10.3368/sca.93.1.0023. <span class="bib-lang">Engelsk</span></p>
+    <p class="bib-note">Det nyeste komprehenensive studie af krydsfeltet mellem dansk symbolisme, esoterisme og katolsk konversion via Jørgensens værker.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Møller, Jes Fabricius.</strong> "Katolikkernes stilling og antikatolicisme i Danmark 1800–1849." <em>Kirkehistoriske Samlinger</em> (2012): 113–135. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Katolikkernes stilling før grundloven. Fuldtekst på tidsskrift.dk.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Martinsen, Lone Kølle.</strong> "Katolicisme i Ingemanns [historiske romaner]." <em>Dansk Teologisk Tidsskrift</em> 85 (2022): 125–150. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Ingemanns konstruktion af grænser mellem katolicisme og lutheranisme som del af 1800-tallets nationsopbygning.</p>
+  </div>
+
+  <!-- Category 3: Edited volumes -->
+  <h3 class="bib-category reveal">3. Antologier med vigtige kapitler</h3>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Y.M. og Jonas Harvard (red.).</strong> <em>European Anti-Catholicism in a Comparative and Transnational Perspective.</em> Amsterdam: Rodopi/Brill, 2013. 251 s. ISBN 978-90-420-3707-6. <span class="bib-lang">Engelsk</span></p>
+    <p class="bib-note">Indeholder bl.a.: Møller og Østergård, "Lutheran Orthodoxy and Anti-Catholicism in Denmark 1536–2011"; Werner om svensk antikatolicisme; Norseth om den norske case.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Yvonne Maria.</strong> "Grundtvig — en kyrkofader för danska katolska konvertiter runt sekelskiftet 1900." I <em>Grundtvig — nyckeln till det danska?</em>, red. H. Sanders og O. Vind, 91–125. Makadam förlag, 2003. <span class="bib-lang">Svensk</span></p>
+    <p class="bib-note">Undersøger grundtvigianismen som bro til katolicisme — direkte relevant for danske konvertitter.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Werner, Yvonne Maria.</strong> "Varför blir man katolik? Katolska konversionsdiskurser i Skandinavien." I <em>Förbistringar och förklaringar</em>, red. A. Jönsson og S. Borgehammar. Lund: Skåneförlaget, 2008. <span class="bib-lang">Svensk</span></p>
+    <p class="bib-note">Analyserer motivationer for skandinaviske konversioner, sammenligner før og efter Andet Vatikankoncil.</p>
+  </div>
+
+  <!-- Category 4: Biographical dictionaries -->
+  <h3 class="bib-category reveal">4. Biografiske opslagsværker</h3>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Clausen, Helge.</strong> <em>393 danske katolikker og katolikker i Danmark: Katolsk biografisk leksikon 1536–2018.</em> København: Katolsk Forlag, 2018. 435 s. ISBN 978-87-92501-39-4. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Det eneste samlede danske katolske biografiske leksikon. Dækker både danskfødte katolikker og udlændinge aktive i Danmark. Uundværlig for identifikation af konvertitter og kortlægning af sociale netværk.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Clausen, Helge.</strong> <em>Danske katolske konvertitter mellem reformationen og religionsfriheden 1536–1849: Med biografier af 266 danske konvertitter.</em> København: Katolsk Forlag, 2023. 425 s. ISBN 978-87-92501-55-4. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Dokumenterer 266 konvertitter i den "forbudte" periode. Clausens sjette referenceværk for Katolsk Forlag og hans magnum opus.</p>
+  </div>
+
+  <!-- Category 5: Conversion narratives -->
+  <h3 class="bib-category reveal">5. Konversionsberetninger</h3>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Spangsberg, Marguerita Olga Hvid (red.).</strong> <em>Hjem: 20 beretninger om at blive katolik.</em> København: Katolsk Forlag, 2019. 160 s. ISBN 978-87-92501-45-5. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Tyve nutidige konversionsberetninger fra vidt forskellige baggrunde.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Nielsen, Gunnar M. (red.).</strong> <em>Vi blev Katolikker: 23 personlige beretninger.</em> 1978. 177 s. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">23 personlige beretninger. Dediceret til Peter Schindler. Refereret i Werners akademiske fodnoter.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Jørgensen, Johannes.</strong> <em>Mit Livs Legende.</em> 7 bind, 1916–1928. Kritisk udgave: DSL, 4 bind, 2019. ISBN 978-87-7533-047-8. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Jørgensens monumentale selvbiografi med detaljeret beretning om konversionen. 2019-udgaven indeholder Henrik Wivels videnskabelige efterskrift (s. 7–132).</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Schindler, Peter.</strong> <em>Vejen til Rom: Livserindringer.</em> København: Hirschsprungs Forlag, 1949. / <em>Tilbage til Rom.</em> 1959. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Selvbiografier der beskriver den grundtvigianske opvækst, konversion, uddannelse i Rom og karriere som kulturel brobygger.</p>
+  </div>
+
+  <!-- Category 6: Heretica and cultural context -->
+  <h3 class="bib-category reveal">6. Heretica-bevægelsen og kulturel kontekst</h3>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Engberg, Hanne.</strong> <em>Kætterne — Kredsen omkring Heretica 1948–54.</em> København, 1999. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Standardværket om Heretica-kredsen (Wivel, Bjørnvig, Martin A. Hansen m.fl.), herunder religiøse dimensioner.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Andersen, Anders Thyrring.</strong> "Eksistens, dialog og skabelse: Hereticanerne og kristendommen." I <em>Kontinuitet og radikalisme</em>, red. K. Garne og R. Vangshardt. 2013. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Direkte behandling af Heretica-forfatternes engagement med kristendommen.</p>
+  </div>
+
+  <!-- Category 7: Institutional histories -->
+  <h3 class="bib-category reveal">7. Institutionshistorie</h3>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Nybo Rasmussen, Jørgen.</strong> "Dansk katolsk historieskrivning efter religionsfriheden 1849: Et overblik." 2011. 14 s. PDF: nyborasmussen.dk. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Den essentielle historiografiske oversigt. Bemærker at ingen samlet, kontinuert historie om den danske katolske kirke er skrevet — en væsentlig lakune.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Rude, Andreas (red.).</strong> <em>Efter moden overvejelse: Sankt Ansgar Kirkes domkirkejubilæum 1953–2003.</em> København, 2003. 121 s. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Jubilæumsudgivelse for Københavns ophøjelse til katolsk stift.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Melchior, Thomas Maria.</strong> <em>Søstre for livet: Søsterfællesskaberne og deres hospitaler.</em> København: Gads Forlag, 2024. ca. 500 s. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Det mest omfattende nyere værk om katolske sygeplejeordener og deres 17 hospitaler i Danmark.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Olden-Jørgensen, Sebastian.</strong> <em>Sankt Andreas Kirke i 150 år: 1873–2023.</em> Katolsk Forlag, 2023. <span class="bib-lang">Dansk</span></p>
+    <p class="bib-note">Festskrift med materiale om jesuitmenigheden og -skolen.</p>
+  </div>
+
+  <!-- Category 8: Norwegian/comparative -->
+  <h3 class="bib-category reveal">8. Norsk og komparativ skandinavisk forskning</h3>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Gran, John W. m.fl. (red.).</strong> <em>Den katolske kirke i Norge: Fra kristningen til i dag.</em> Oslo: Aschehoug, 1993. <span class="bib-lang">Norsk</span></p>
+    <p class="bib-note">Den samlede norske katolske kirkehistorie. Bernt I. Eidsvigs kapitel "Den katolske kirke vender tilbake" (s. 143–426) er den centrale videnskabelige behandling af den moderne periode.</p>
+  </div>
+
+  <div class="bib-entry reveal">
+    <p class="bib-ref"><strong>Nichols, Aidan, O.P.</strong> <em>Sigrid Undset: Reader of Hearts.</em> San Francisco: Ignatius Press, 2022. <span class="bib-lang">Engelsk</span></p>
+    <p class="bib-note">Større videnskabelig biografi og litterær studie af Undsets konversion og katolske tematikker. Norsk komparativ kontekst.</p>
+  </div>
+
+  <!-- Category 9: Archives -->
+  <h3 class="bib-category reveal" id="arkiver">9. Arkiver og primærkilder</h3>
+
+  <div class="sidebar reveal">
+    <div class="sidebar-title">Katolsk Historisk Arkiv</div>
+    <p><strong>Adresse:</strong> Gammel Kongevej 15, 1610 København V (i det katolske bispedømmes kontorbygning). <strong>Kontakt:</strong> Keld Dahlwad, arkivar (kd@katolsk.dk, tlf. 33 55 60 09). <strong>Web:</strong> katolskhistorie.dk.</p>
+    <p><strong>Bestand:</strong> Menighedsarkiver fra alle danske katolske menigheder (~45); arkiver fra ordenssamfund, skoler, hospitaler og foreninger; biskop Johannes von Euchs personlige arkiv; ca. 45 privatarkiver; komplet samling af danske katolske tidsskrifter; hundredvis af fotografier (mange digitaliseret på Arkiv.dk).</p>
+    <p><strong>Adgang:</strong> Privatarkiver følger dansk arkivlovgivning — generelt tilgængelige 70 år efter død.</p>
+  </div>
+
+  <div class="sidebar reveal" style="margin-top: 1.5rem;">
+    <div class="sidebar-title">Sankt Andreas Bibliotek</div>
+    <p><strong>Adresse:</strong> Samme adresse. <strong>Web:</strong> sanktandreasbibliotek.dk. Ca. 50.000 bind, det største katolske bibliotek i Skandinavien. Katalog søgbar via REX/Det Kongelige Bibliotek. Tilbyder aktiv forskningsservice.</p>
+  </div>
+
+  <!-- Gaps -->
+  <h3 class="bib-category reveal">10. Lakuner i forskningen — mulige specialeemner</h3>
+
+  <div class="bib-entry reveal">
+    <p style="font-size: 0.88rem !important; line-height: 1.65 !important; text-align: left !important;">Flere væsentlige lakuner træder frem: <strong>Ingen samlet, kontinuert historie om den danske katolske kirke er skrevet.</strong> Ingen akademisk biografi om biskop Theodor Suhr eksisterer. Heretica-bevægelsens forhold til katolsk konversion er primært studeret fra den litterære side; en specifikt teologisk eller religionshistorisk analyse mangler. Den prosopografiske data i Clausens biografiske leksikoner (393 + 266 biografier) er aldrig systematisk analyseret med moderne sociale netværks- eller prosopografiske metoder. Grundtvigianismen som vej til katolicisme fortjener dybere undersøgelse med danske primærkilder. Feltet er modent nok til at bære et speciale — sekundærlitteratur og arkivisk infrastruktur eksisterer — men fokuseret nok i sin danske dimension til at originale bidrag stadig er mulige.</p>
+  </div>
+
+</div>
+</section>
+
+<!-- ════════════════════════════════════════════════
+     FOOTER
+     ════════════════════════════════════════════════ -->
+<footer class="footer">
+  <p>Denne side er udarbejdet på baggrund af forskning i danske og skandinaviske kilder om katolske konversioner i Danmark.<br>
+  Primære akademiske kilder: Yvonne Maria Werner (Lunds Universitet), Helge Clausen (Katolsk Forlag), Jørgen Nybo Rasmussen (Katolsk Historisk Arkiv).<br><br>
+  Sidst opdateret: Februar 2026</p>
+</footer>
+
+<!-- ════════════════════════════════════════════════
+     SCRIPTS
+     ════════════════════════════════════════════════ -->
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Nav shadow on scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+</script>
+
+</body>
+</html>
