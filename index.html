@@ -260,6 +260,45 @@ body {
   color: var(--gold-muted);
 }
 
+/* Hamburger toggle */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--dark-gray);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: var(--dark-gray);
+  transition: transform 0.3s ease;
+}
+
+.nav-toggle span::before { top: -6px; }
+.nav-toggle span::after { top: 6px; }
+
+.nav-toggle.open span { background: transparent; }
+.nav-toggle.open span::before { top: 0; transform: rotate(45deg); }
+.nav-toggle.open span::after { top: 0; transform: rotate(-45deg); }
+
 /* ═══════════════════════════════════════════
    ARTICLE BODY
    ═══════════════════════════════════════════ */
@@ -668,7 +707,30 @@ body {
   .article { padding: 3rem 1.5rem; }
   .pull-quote { margin: 2rem -0.5rem; padding: 1.5rem 1.5rem; }
   .sidebar { margin: 1.5rem -0.5rem; }
-  .nav-links { display: none; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(254,252,248,0.98);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--light-gray);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    padding: 0.5rem 0;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { border-bottom: 1px solid var(--light-gray); }
+  .nav-links li:last-child { border-bottom: none; }
+  .nav-links a {
+    display: block;
+    padding: 0.8rem 2rem;
+    font-size: 0.75rem !important;
+  }
+  .nav-links a:active { background: var(--cream); }
+  .nav-toggle { display: flex; }
   .bib-inner { padding: 2rem 1.5rem 3rem; }
   .stat-row { grid-template-columns: repeat(2, 1fr); }
 }
@@ -737,7 +799,8 @@ body {
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <span class="nav-title">Danske katolske konversioner</span>
-    <ul class="nav-links">
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span></button>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#artikel">Artikel</a></li>
       <li><a href="#tidslinje">Tidslinje</a></li>
       <li><a href="#konvertitter">Konvertitter</a></li>
@@ -1119,6 +1182,20 @@ reveals.forEach(el => observer.observe(el));
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu toggle
+const toggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  toggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    toggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
 });
 </script>
 
